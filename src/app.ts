@@ -8,6 +8,7 @@ import SearchRouter from './modules/search/search.router';
 import { metricsMiddleware } from './middleware/metrics.middleware';
 import { register } from './metrics';
 import UserRouter from './modules/users/user.router';
+import UploadRouter from './modules/uploads/upload.router';
 
 dotenv.config();
 
@@ -17,7 +18,7 @@ app.use(express.json());
 app.use("/api/business",BusinessRouter)
 
 app.use(metricsMiddleware)
-
+app.use("/uploads",UploadRouter)
 app.use("/api/auth",AuthRouter)
 app.use("/api/products",ProductRouter)
 app.use("/api/service",SerivceRouter)

@@ -8,6 +8,7 @@
     "@types/bun": "latest",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.0.0",
     "@types/node": "^25.0.8",
     "@types/pg": "^8.16.0",
     "nodemon": "^3.1.11",
@@ -17,7 +18,7 @@
     "typescript": "^5"
   },
   "scripts": {
-        "dev": "bun run src/server.ts",
+    "dev": "bun run src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js"
   },
@@ -25,9 +26,11 @@
     "@prisma/adapter-pg": "^7.2.0",
     "@prisma/client": "^7.2.0",
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.8.0",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.0.2",
     "pg": "^8.16.3",
     "prisma": "^7.2.0",
     "prom-client": "^15.1.3",
