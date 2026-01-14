@@ -15,15 +15,17 @@ datasource db {
 
 
 model User {
-  id        Int      @id @default(autoincrement())
+  id        Int       @id @default(autoincrement())
   name      String
-  email     String   @unique
+  email     String    @unique
   password  String
-  createdAt DateTime @default(now())
-  businesses Business[]
-  interests Interest[]
-}
 
+  profile   UserProfile?
+  interests Interest[]
+  businesses Business[]
+
+  createdAt DateTime  @default(now())
+}
 model Business {
   id          Int       @id @default(autoincrement())
   name        String
@@ -62,6 +64,16 @@ model Location {
   lng       Float
   business  Business @relation(fields: [businessId], references: [id])
   businessId Int     @unique
+}
+
+model UserProfile {
+  id        Int    @id @default(autoincrement())
+  city      String
+  state     String
+  country   String
+
+  userId    Int    @unique
+  user      User   @relation(fields: [userId], references: [id])
 }
 
 model Interest {
