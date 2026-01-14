@@ -27,8 +27,9 @@ export class UserService{
     return prisma.user.findUnique({
       where: { id: userId },
       include: {
-        profile: true,
-        interests: true,
+        profile:true,
+        interests:true
+      
       },
     });
   }
